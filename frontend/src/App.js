@@ -52,9 +52,16 @@ export default function App() {
         {result && (
       <div style={{ marginTop: 20, padding: 10, border: "1px solid #ccc", borderRadius: 8 }}>
         <h2>Disposal Instructions</h2>
+        {result.product_name && <p><strong>Product:</strong> {result.product_name}</p>}
+        {result.found_in_database === false && (
+          <p><em>Not found in the product database, so this result is a best guess.</em></p>
+        )}
         <p><strong>Product Type:</strong> {result.product_type}</p>
         <p><strong>Material:</strong> {result.material}</p>
-        <p><strong>Category:</strong> {result.category}</p>
+        <p>
+          <strong>Category:</strong> {result.category}
+          {result.category_source && <em> ({result.category_source})</em>}
+        </p>
         <p><strong>Explanation:</strong> {result.explanation}</p>
       </div>
     )}
