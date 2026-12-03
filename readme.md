@@ -8,7 +8,7 @@ A full-stack web application that scans barcodes of household products and uses 
 ## Project Structure
 
 ```
-WasteSorter/
+EcoSort-AI/
 ├─ frontend/       # React app with barcode scanner
 ├─ backend/        # Node.js Express backend
 └─ ai-service/     # FastAPI AI service
@@ -31,13 +31,13 @@ WasteSorter/
 1. Navigate to AI service folder:
 
 ```bash
-cd WasteSorter/ai-service
+cd EcoSort-AI/ai-service
 ```
 
 2. Install Python dependencies:
 
 ```bash
-pip install fastapi uvicorn openai pydantic python-dotenv
+pip install -r requirements.txt
 ```
 
 3. Create a `.env` file in `ai-service`:
@@ -63,7 +63,7 @@ uvicorn main:app --reload --port 8000
 1. Navigate to backend folder:
 
 ```bash
-cd WasteSorter/backend
+cd EcoSort-AI/backend
 ```
 
 2. Install Node dependencies:
@@ -88,7 +88,7 @@ node index.js
 1. Navigate to frontend folder:
 
 ```bash
-cd WasteSorter/frontend
+cd EcoSort-AI/frontend
 ```
 
 2. Install React dependencies:
@@ -153,13 +153,33 @@ AI response: {...}
 ## 6️⃣ Test Frontend
 
 1. Open browser at `http://localhost:3000`  
-2. Use the **camera scanner** to scan a barcode  
-3. Check that **disposal instructions appear**  
-4. Alternatively, **enter a barcode manually** and click Submit
+2. Pick your city (Toronto and Mississauga have built-in rules; other cities get an AI estimate)
+3. Use the **camera scanner** to scan a barcode  
+4. Check that **disposal instructions appear**  
+5. Alternatively, **enter a barcode manually** and click Submit
 
 ---
 
-## 7️⃣ Optional Commands
+## 7️⃣ Run the Tests
+
+AI service (no OpenAI key or network needed; the API and product lookup are mocked):
+
+```bash
+cd EcoSort-AI/ai-service
+pip install -r requirements-dev.txt
+pytest
+```
+
+Frontend:
+
+```bash
+cd EcoSort-AI/frontend
+npm test
+```
+
+---
+
+## 8️⃣ Optional Commands
 
 - Kill any Node processes if backend port is busy:
 

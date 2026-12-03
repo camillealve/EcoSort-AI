@@ -1,23 +1,31 @@
 import React, { useState } from "react";
 import BarcodeScannerComponent from "react-qr-barcode-scanner";
 
+// Cities with rules in ai-service/rules.json. Any other city still works,
+// but the bin is then the AI's estimate instead of the city's rules.
+const KNOWN_CITIES = ["Toronto", "Mississauga"];
+
 export default function App() {
 
   const [result, setResult] = useState(null);
-  const [barcode, setBarcode] = useState(null);
+  const [barcode, setBarcode] = useState("");
+  const [city, setCity] = useState(KNOWN_CITIES[0]);
 
   const [lastScanned, setLastScanned] = useState("");
 
-  const handleScan = async (scannedBarcode) => {
-    if (scannedBarcode === lastScanned) return; // skip duplicates
+  // The camera reports the same barcode on every frame, so camera scans skip
+  // repeats; a manual submit always goes through.
+  const handleScan = async (scannedBarcode, { fromCamera = false } = {}) => {
+    if (!scannedBarcode) return;
+    if (fromCamera && scannedBarcode === lastScanned) return;
     setLastScanned(scannedBarcode);
     setBarcode(scannedBarcode);
-    
+
     try {
       const response = await fetch("http://localhost:5001/dispose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ barcode: scannedBarcode, city: "Toronto" }),
+        body: JSON.stringify({ barcode: scannedBarcode, city }),
       });
       const data = await response.json();
       setResult(data);
@@ -31,9 +39,21 @@ export default function App() {
     <div style={{ padding: 20 }}>
       <h1>Waste Scanner</h1>
 
+      <label>
+        City:{" "}
+        <input
+          list="known-cities"
+          value={city}
+          onChange={(e) => setCity(e.target.value)}
+        />
+        <datalist id="known-cities">
+          {KNOWN_CITIES.map((name) => <option key={name} value={name} />)}
+        </datalist>
+      </label>
+
       <BarcodeScannerComponent
         onUpdate={(err, result) => {
-          if (result) handleScan(result.text);
+          if (result) handleScan(result.text, { fromCamera: true });
         }}
       />
     

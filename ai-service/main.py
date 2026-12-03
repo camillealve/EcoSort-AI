@@ -1,5 +1,5 @@
 # ai-service/main.py
-import importlib
+from fastapi import FastAPI
 from pydantic import BaseModel
 import openai
 import os
@@ -7,7 +7,10 @@ import json
 import urllib.request
 import urllib.error
 
-FastAPI = importlib.import_module("fastapi").FastAPI
+from dotenv import load_dotenv
+
+# Read OPENAI_API_KEY from ai-service/.env if present (a real env var wins).
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
 # Make sure your OpenAI API key is set in environment
 api_key = os.getenv("OPENAI_API_KEY")
